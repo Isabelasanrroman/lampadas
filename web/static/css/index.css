@@ -228,27 +228,6 @@ body {
     font-size: 0.9rem;
 }
 
-/* ===== RESPONSIVO ===== */
-@media (max-width: 850px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .topbar {
-        flex-direction: column;
-        gap: 18px;
-        text-align: center;
-    }
-
-    .logo-area {
-        justify-content: center;
-        flex-direction: column;
-    }
-
-    .status-area {
-        justify-content: center;
-    }
-}
 
 /* ===== CONTROLE GLOBAL (MINIMALISTA) ===== */
 .global-control {
@@ -315,16 +294,64 @@ body {
     transform: translateY(-2px);
 }
 
-/* RESPONSIVO */
-@media (max-width: 850px) {
-    .global-control {
+/* ===== RESPONSIVO MOBILE ===== */
+@media (max-width: 600px) {
+
+    body {
+        align-items: flex-start;
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .logo-box {
+        width: 140px;
+        height: 50px;
+    }
+
+    .brand-text h1 {
+        font-size: 1.35rem;
+    }
+
+    .brand-text p {
+        font-size: 0.9rem;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .card-top {
         flex-direction: column;
-        gap: 14px;
+        gap: 10px;
         text-align: center;
     }
 
-    .global-buttons {
+    .lampada {
+        font-size: 75px;
+        margin: 18px 0;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn {
         width: 100%;
-        justify-content: center;
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    .global-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-global {
+        width: 100%;
     }
 }
