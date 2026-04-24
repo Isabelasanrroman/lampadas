@@ -9,76 +9,81 @@ clienteWeb = new Paho.MQTT.Client(
     clienteId
 )
 
-// ===== FUNÇÃO DE VIBRAÇÃO =====
-function vibrar() {
-    if (navigator.vibrate) {
-        navigator.vibrate(70) // vibração curtinha
-    }
-}
-
-// ===== PERDA DE CONEXÃO =====
 clienteWeb.onConnectionLost = function (responseObject) {
     conectado = false
     console.log("Conexão perdida:", responseObject.errorMessage)
 }
 
-// ===== CONECTAR MQTT =====
 clienteWeb.connect({
     useSSL: true,
     onSuccess: function () {
         conectado = true
-        console.log("Conectado ao MQTT!")
+        console.log("Conexão OK")
+        alert("Conectado ao MQTT!")
     },
     onFailure: function (erro) {
         conectado = false
-        console.log("Falha ao conectar no MQTT:", erro)
+        console.log("Conexão falhou:", erro)
+        alert("Falha ao conectar no MQTT!")
     }
 })
 
-// ===== FUNÇÃO PARA ENVIAR MQTT =====
-function enviarMensagem(topico, valor) {
+
+// 💡 LIGAR INDIVIDUAL
+function ligar(comodo) {
     if (!conectado) {
-        console.log("Ainda não conectado no MQTT...")
+        console.log("Ainda não conectou")
         return
     }
 
-    const msg = new Paho.MQTT.Message(valor)
-    msg.destinationName = topico
+    document.getElementById("lp-" + comodo).classList.add('acesa')
+
+    const msg = new Paho.MQTT.Message('')
+    msg.destinationName = `senai510/lampada/${comodo}/ligar`
+    clienteWeb.send(msg)
+}
+
+// 💡 DESLIGAR INDIVIDUAL
+function desligar(comodo) {
+    if (!conectado) {
+        console.log("Ainda não conectou")
+        return
+    }
+
+    document.getElementById("lp-" + comodo).classList.remove('acesa')
+
+    const msg = new Paho.MQTT.Message('')
+    msg.destinationName = `senai510/lampada/${comodo}/desligar`
+    clienteWeb.send(msg)
+}
+
+
+
+function ligarTodas() {
+    if (!conectado) {
+        console.log("Ainda não conectou")
+        return
+    }
+
+    const msg = new Paho.MQTT.Message('')
+    msg.destinationName = "senai510/lampada/ligar"
     clienteWeb.send(msg)
 
-    console.log("Enviado:", topico)
-}
-
-// ===== CONTROLE INDIVIDUAL =====
-function ligarLampada(comodo) {
-    vibrar()
-
-    document.getElementById("lp-" + comodo).classList.add("acesa")
-    enviarMensagem("senai510/lampada/" + comodo + "/ligar", "1")
-}
-
-function desligarLampada(comodo) {
-    vibrar()
-
-    document.getElementById("lp-" + comodo).classList.remove("acesa")
-    enviarMensagem("senai510/lampada/" + comodo + "/desligar", "0")
-}
-
-// ===== CONTROLE GERAL =====
-function ligarTodas() {
-    vibrar()
-
-    ligarLampada("sala")
-    ligarLampada("cozinha")
-    ligarLampada("quarto1")
-    ligarLampada("quarto2")
+    // efeito visual
+    document.querySelectorAll('.lampada')
+        .forEach(l => l.classList.add('acesa'))
 }
 
 function desligarTodas() {
-    vibrar()
+    if (!conectado) {
+        console.log("Ainda não conectou")
+        return
+    }
 
-    desligarLampada("sala")
-    desligarLampada("cozinha")
-    desligarLampada("quarto1")
-    desligarLampada("quarto2")
+    const msg = new Paho.MQTT.Message('')
+    msg.destinationName = "senai510/lampada/desligar"
+    clienteWeb.send(msg)
+
+    document.querySelectorAll('.lampada')
+        .forEach(l => l.classList.remove('acesa'))
 }
