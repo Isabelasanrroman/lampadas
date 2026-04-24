@@ -111,13 +111,13 @@ function ativarAlerta() {
         const msg = new Paho.MQTT.Message('')
         
         if (estado) {
-            msg.destinationName = "senai510/lampada/todas/ligar"
+            msg.destinationName = "senai510/lampada/ligar"
 
             // efeito visual
             document.querySelectorAll('.lampada')
                 .forEach(l => l.classList.add('acesa'))
         } else {
-            msg.destinationName = "senai510/lampada/todas/desligar"
+            msg.destinationName = "senai510/lampada/desligar"
 
             document.querySelectorAll('.lampada')
                 .forEach(l => l.classList.remove('acesa'))
