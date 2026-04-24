@@ -1,3 +1,4 @@
+
 let clienteWeb = null
 let conectado = false
 
@@ -87,3 +88,56 @@ function desligarTodas() {
     document.querySelectorAll('.lampada')
         .forEach(l => l.classList.remove('acesa'))
 }
+
+
+function ativarAlerta() {
+    if (!conectado) {
+        console.log("Ainda não conectou")
+        return
+    }
+
+    // tocar som
+    const som = document.getElementById("alertSound")
+    if (som) {
+        som.currentTime = 0
+        som.play().catch(() => console.log("Som bloqueado pelo navegador"))
+    }
+
+    let estado = false
+
+    const intervalo = setInterval(() => {
+        estado = !estado
+
+        const msg = new Paho.MQTT.Message('')
+        
+        if (estado) {
+            msg.destinationName = "senai510/lampada/todas/ligar"
+
+            // efeito visual
+            document.querySelectorAll('.lampada')
+                .forEach(l => l.classList.add('acesa'))
+        } else {
+            msg.destinationName = "senai510/lampada/todas/desligar"
+
+            document.querySelectorAll('.lampada')
+                .forEach(l => l.classList.remove('acesa'))
+        }
+
+        clienteWeb.send(msg)
+
+    }, 400)
+
+    setTimeout(() => {
+        clearInterval(intervalo)
+
+        // garante que termina desligado
+        const msgFinal = new Paho.MQTT.Message('')
+        msgFinal.destinationName = "senai510/lampada/todas/desligar"
+        clienteWeb.send(msgFinal)
+
+        document.querySelectorAll('.lampada')
+            .forEach(l => l.classList.remove('acesa'))
+
+    }, 5000)
+}
+

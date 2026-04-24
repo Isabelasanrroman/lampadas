@@ -294,47 +294,173 @@ body {
     transform: translateY(-2px);
 }
 
+/* ===== ALERTA ===== */
+.alert-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+
+    background: rgba(255, 31, 61, 0.06);
+    border: 1px solid rgba(255, 31, 61, 0.25);
+    backdrop-filter: blur(10px);
+}
+
+.alert-left h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.alert-left p {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-alert {
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+    border: none;
+
+    background: rgba(255, 31, 61, 0.18);
+    border: 1px solid rgba(255, 31, 61, 0.35);
+    color: rgba(255, 255, 255, 0.95);
+
+    box-shadow: 0 0 18px rgba(255, 31, 61, 0.12);
+}
+
+.btn-alert:hover {
+    background: rgba(255, 31, 61, 0.30);
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(255, 31, 61, 0.25);
+}
+
+@media (max-width: 600px) {
+    .alert-control {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .btn-alert {
+        width: 100%;
+    }
+}
+
 /* ===== RESPONSIVO MOBILE ===== */
 @media (max-width: 600px) {
 
     body {
         align-items: flex-start;
-        padding-top: 18px;
-        padding-bottom: 18px;
+        padding: 18px 0;
     }
 
     .container {
+        padding: 16px;
+    }
+
+    /* TOPBAR ORGANIZADA EM COLUNA */
+    .topbar {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: center;
         padding: 18px;
     }
 
+    /* LOGO AREA EM COLUNA */
+    .logo-area {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
     .logo-box {
-        width: 140px;
-        height: 50px;
+        width: 180px;
+        height: 60px;
+    }
+
+    /* TEXTO CENTRALIZADO */
+    .brand-text {
+        align-items: center;
+        text-align: center;
     }
 
     .brand-text h1 {
-        font-size: 1.35rem;
+        font-size: 1.45rem;
+        line-height: 1.2;
     }
 
     .brand-text p {
-        font-size: 0.9rem;
+        font-size: 0.95rem;
+        margin-top: 6px;
     }
 
+    /* STATUS EMBAIXO */
+    .status-area {
+        justify-content: center;
+        font-size: 0.9rem;
+        gap: 8px;
+    }
+
+    /* CONTROLE GLOBAL EM COLUNA */
+    .global-control {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .global-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .btn-global {
+        width: 100%;
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    /* GRID VIRA COLUNA */
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* CARD MAIS COMPACTO */
     .card {
         padding: 18px;
     }
 
+    /* TÍTULO DO CARD CENTRAL */
     .card-top {
         flex-direction: column;
         gap: 10px;
         text-align: center;
     }
 
+    .card-top h2 {
+        font-size: 1.25rem;
+    }
+
+    /* LÂMPADA */
     .lampada {
         font-size: 75px;
         margin: 18px 0;
     }
 
+    /* BOTÕES UM EMBAIXO DO OUTRO */
     .buttons {
         flex-direction: column;
         gap: 12px;
@@ -346,12 +472,9 @@ body {
         font-size: 1rem;
     }
 
-    .global-buttons {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .btn-global {
-        width: 100%;
+    /* FOOTER */
+    .footer {
+        font-size: 0.85rem;
+        padding: 12px;
     }
 }
