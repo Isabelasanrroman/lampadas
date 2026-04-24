@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOT - Controle de Lâmpadas</title>
+    <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <!-- LOGO -->
+            <div class="logo-area">
+                <div class="logo-box">
+                <img src="static/img/SENAI_logo.png" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+                <div class="brand-text">
+                    <h1>Painel IoT</h1>
+                    <p>Controle de iluminação inteligente</p>
+                </div>
+            </div>
+
+            <div class="status-area">
+                <span class="status-dot"></span>
+                <span class="status-text">Sistema Online</span>
+            </div>
+
+        </header>
+
+
+        <section class="global-control">
+            <div class="global-left">
+                <h2>Controle Geral</h2>
+                <p>Ações rápidas para todas as lâmpadas</p>
+            </div>
+
+            <div class="global-buttons">
+                <button class="btn-global on" onclick="ligarTodas()">Ligar Todas</button>
+                <button class="btn-global off" onclick="desligarTodas()">Desligar Todas</button>
+            </div>
+        </section>
+        
+
+        <main class="grid">
+
+            <!-- SALA -->
+            <section class="card">
+                <div class="card-top">
+                    <h2>Sala de Estar</h2>
+                    <span class="tag">SENAI 510</span>
+                </div>
+
+                <div id="lp-sala" class="lampada">
+                    💡
+                </div>
+
+                <div class="buttons">
+                    <button class="btn ligar" onclick="ligarLampada('sala')">Ligar</button>
+                    <button class="btn desligar" onclick="desligarLampada('sala')">Desligar</button>
+                </div>
+            </section>
+
+            <!-- COZINHA -->
+            <section class="card">
+                <div class="card-top">
+                    <h2>Cozinha</h2>
+                    <span class="tag">SENAI 510</span>
+                </div>
+
+                <div id="lp-cozinha" class="lampada">
+                    💡
+                </div>
+
+                <div class="buttons">
+                    <button class="btn ligar" onclick="ligarLampada('cozinha')">Ligar</button>
+                    <button class="btn desligar" onclick="desligarLampada('cozinha')">Desligar</button>
+                </div>
+            </section>
+
+            <!-- QUARTO 1 -->
+            <section class="card">
+                <div class="card-top">
+                    <h2>Quarto 1</h2>
+                    <span class="tag">SENAI 510</span>
+                </div>
+
+                <div id="lp-quarto1" class="lampada">
+                    💡
+                </div>
+
+                <div class="buttons">
+                    <button class="btn ligar" onclick="ligarLampada('quarto1')">Ligar</button>
+                    <button class="btn desligar" onclick="desligarLampada('quarto1')">Desligar</button>
+                </div>
+            </section>
+
+            <!-- QUARTO 2 -->
+            <section class="card">
+                <div class="card-top">
+                    <h2>Quarto 2</h2>
+                    <span class="tag">SENAI 510</span>
+                </div>
+
+                <div id="lp-quarto2" class="lampada">
+                    💡
+                </div>
+
+                <div class="buttons">
+                    <button class="btn ligar" onclick="ligarLampada('quarto2')">Ligar</button>
+                    <button class="btn desligar" onclick="desligarLampada('quarto2')">Desligar</button>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>Projeto IoT - ESP32 + MQTT | SENAI 510</p>
+        </footer>
+
+    </div>
+
+</body>
+
+<script src="static/js/mqttws31.js"></script>
+<script src="static/js/index.js"></script>
+</html>

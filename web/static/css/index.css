@@ -1,0 +1,330 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #0b0b0d;
+    color: #f2f2f2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    padding: 30px;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 14px 22px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 25px;
+}
+
+/* ===== LOGO AREA ===== */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* LOGO RETANGULAR */
+.logo-box {
+    width: 160px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* IMAGEM DO LOGO */
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* TEXTO DA MARCA */
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-text h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.brand-text p {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* ===== STATUS ===== */
+.status-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff1f3d;
+    box-shadow: 0 0 12px rgba(255, 31, 61, 0.9);
+}
+
+/* ===== GRID ===== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 22px;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.65);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border: 1px solid rgba(255, 31, 61, 0.55);
+    box-shadow: 0px 15px 40px rgba(255, 31, 61, 0.10);
+}
+
+/* TOP CARD */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.card-top h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.tag {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: rgba(255, 31, 61, 0.10);
+    border: 1px solid rgba(255, 31, 61, 0.25);
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.8px;
+}
+
+/* ===== LAMPADA ===== */
+.lampada {
+    font-size: 88px;
+    text-align: center;
+    margin: 22px 0;
+    color: rgba(255, 255, 255, 0.299);
+    transition: 0.3s ease;
+}
+
+/* ===== LAMPADA ACESA (PISCANDO) ===== */
+.acesa {
+    color: #ffffff;
+    text-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.6),
+        0 0 35px rgba(255, 31, 61, 0.9),
+        0 0 65px rgba(255, 31, 61, 0.6);
+    animation: piscar 1.1s infinite alternate;
+}
+
+@keyframes piscar {
+    0% {
+        transform: scale(1);
+        text-shadow: 
+            0 0 10px rgba(255, 255, 255, 0.4),
+            0 0 20px rgba(255, 31, 61, 0.7),
+            0 0 45px rgba(255, 31, 61, 0.4);
+    }
+    100% {
+        transform: scale(1.06);
+        text-shadow: 
+            0 0 18px rgba(255, 255, 255, 0.8),
+            0 0 40px rgba(255, 31, 61, 1),
+            0 0 80px rgba(255, 31, 61, 0.7);
+    }
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* LIGAR */
+.ligar {
+    background: linear-gradient(135deg, #ff1f3d, #a80018);
+    color: white;
+    box-shadow: 0px 10px 22px rgba(255, 31, 61, 0.25);
+}
+
+.ligar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 12px 28px rgba(255, 31, 61, 0.35);
+}
+
+/* DESLIGAR */
+.desligar {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.desligar:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    margin-top: 25px;
+    text-align: center;
+    padding: 15px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 850px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+    }
+
+    .logo-area {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .status-area {
+        justify-content: center;
+    }
+}
+
+/* ===== CONTROLE GLOBAL (MINIMALISTA) ===== */
+.global-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+}
+
+.global-left h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.global-left p {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.global-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-global {
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+    border: none;
+}
+
+/* Botão Ligar Todas */
+.btn-global.on {
+    background: rgba(255, 31, 61, 0.15);
+    border: 1px solid rgba(255, 31, 61, 0.30);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-global.on:hover {
+    background: rgba(255, 31, 61, 0.30);
+    transform: translateY(-2px);
+}
+
+/* Botão Desligar Todas */
+.btn-global.off {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.btn-global.off:hover {
+    background: rgba(255, 255, 255, 0.10);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVO */
+@media (max-width: 850px) {
+    .global-control {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+    }
+
+    .global-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+}
